@@ -1,6 +1,9 @@
 import tokenizer
 from datasets import load_dataset
 
+print("Loading dataset, you may get a warning.")
+print("The warning is to be ignored:")
+
 dataset = load_dataset(
     "HuggingFaceFW/fineweb-edu",
     name="sample-10BT",
@@ -24,6 +27,6 @@ merges, vocab = tokenizer.train(train_text, 200)
 tokens = tokenizer.encode(text, merges, vocab)
 decoded = tokenizer.decode(tokens, vocab)
 
-print(vocab[-50:])
-print(len(text), "characters ->", len(tokens), "tokens")
+print(tokens)
+print(decoded)
 assert decoded == text
